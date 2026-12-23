@@ -1,0 +1,10 @@
+{
+  "name": "auto-dev-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HTML/CSS/JS Todo web application for Antigravity global automation verification",
+  "scripts": {
+    "test": "node scripts/test.js",
+    "build": "node scripts/build.js"
+  }
+}

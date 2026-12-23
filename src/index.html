@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTO-DEV-TEST — 할 일 관리</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <h1>AUTO-DEV-TEST</h1>
+      <p class="subtitle">간단하고 빠른 할 일 관리 웹 애플리케이션</p>
+    </header>
+
+    <section class="composer" aria-label="새 할 일 등록">
+      <form id="todo-form" class="todo-form" novalidate>
+        <label for="todo-input" class="sr-only">할 일 내용</label>
+        <input
+          id="todo-input"
+          name="title"
+          type="text"
+          maxlength="120"
+          placeholder="할 일을 입력하고 Enter 또는 등록 버튼을 누르세요..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="add-btn" class="btn btn-primary">등록</button>
+      </form>
+      <p id="form-feedback" class="feedback" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section class="toolbar" aria-label="할 일 필터 및 요약">
+      <div class="filters" role="group" aria-label="상태 필터">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
+          전체 <span id="count-all" class="badge">0</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">
+          진행 중 <span id="count-active" class="badge">0</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">
+          완료 <span id="count-completed" class="badge">0</span>
+        </button>
+      </div>
+      <button type="button" id="clear-completed-btn" class="btn btn-ghost" hidden>
+        완료 항목 정리
+      </button>
+    </section>
+
+    <section class="list-section" aria-label="할 일 목록">
+      <ul id="todo-list" class="todo-list"></ul>
+      <p id="empty-state" class="empty-state">등록된 할 일이 없습니다. 첫 할 일을 추가해 보세요.</p>
+    </section>
+  </main>
+
+  <script src="./js/todo-store.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
