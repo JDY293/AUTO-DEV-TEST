@@ -33,5 +33,18 @@ dependencies {
 }
 
 tasks.named('test') {
-	useJUnitPlatform()
+	useJUnitPlatform {
+		excludeTags 'oracle'
+	}
+}
+
+tasks.register('oracleTest', Test) {
+	description = 'Runs Oracle Database integration tests tagged with "oracle".'
+	group = 'verification'
+	testClassesDirs = sourceSets.test.output.classesDirs
+	classpath = sourceSets.test.runtimeClasspath
+	useJUnitPlatform {
+		includeTags 'oracle'
+	}
+	shouldRunAfter tasks.named('test')
 }
