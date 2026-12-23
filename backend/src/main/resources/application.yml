@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: auto-dev-todo-backend
+  # Phase 2 default mode: allow booting without an active database connection.
+  # Activate 'oracle' or 'test' profile when DB auto-configuration is required.
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+      - org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  todo-api:
+    enabled: false
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://127.0.0.1:4173,http://localhost:4173}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.autodev.todo.domain
+  configuration:
+    map-underscore-to-camel-case: true
+
+---
+spring:
+  config:
+    activate:
+      on-profile: oracle
+  autoconfigure:
+    exclude: []
+  datasource:
+    url: ${DB_URL:}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 10000
+      connection-test-query: SELECT 1 FROM DUAL
+
+app:
+  todo-api:
+    enabled: true

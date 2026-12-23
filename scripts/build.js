@@ -31,6 +31,9 @@ function build() {
   const requiredFiles = [
     "index.html",
     "styles.css",
+    path.join("js", "config.js"),
+    path.join("js", "todo-api.js"),
+    path.join("js", "todo-migration.js"),
     path.join("js", "todo-store.js"),
     path.join("js", "app.js")
   ];

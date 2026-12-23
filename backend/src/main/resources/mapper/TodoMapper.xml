@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.autodev.todo.mapper.TodoMapper">
+
+  <resultMap id="TodoResultMap" type="com.autodev.todo.domain.TodoEntity">
+    <id property="todoId" column="TODO_ID" />
+    <result property="todoTitle" column="TODO_TITLE" />
+    <result property="completedYn" column="COMPLETED_YN" />
+    <result property="regDtm" column="REG_DTM" />
+    <result property="updDtm" column="UPD_DTM" />
+  </resultMap>
+
+  <select id="selectTodos" resultMap="TodoResultMap">
+    SELECT
+      TODO_ID,
+      TODO_TITLE,
+      COMPLETED_YN,
+      REG_DTM,
+      UPD_DTM
+    FROM TB_TODO
+    <where>
+      <if test="completedYn != null and completedYn != ''">
+        COMPLETED_YN = #{completedYn}
+      </if>
+    </where>
+    ORDER BY REG_DTM DESC, TODO_ID DESC
+  </select>
+
+  <select id="selectTodoCounts" resultType="com.autodev.todo.domain.TodoCountsRow">
+    SELECT
+      COUNT(*) AS total,
+      COALESCE(SUM(CASE WHEN COMPLETED_YN = 'Y' THEN 1 ELSE 0 END), 0) AS completed
+    FROM TB_TODO
+  </select>
+
+  <select id="selectTodoById" resultMap="TodoResultMap">
+    SELECT
+      TODO_ID,
+      TODO_TITLE,
+      COMPLETED_YN,
+      REG_DTM,
+      UPD_DTM
+    FROM TB_TODO
+    WHERE TODO_ID = #{todoId}
+  </select>
+
+  <insert id="insertTodo" parameterType="com.autodev.todo.domain.TodoEntity">
+    <selectKey keyProperty="todoId" resultType="long" order="BEFORE">
+      SELECT SEQ_TODO_ID.NEXTVAL FROM DUAL
+    </selectKey>
+    INSERT INTO TB_TODO (
+      TODO_ID,
+      TODO_TITLE,
+      COMPLETED_YN,
+      REG_DTM,
+      UPD_DTM
+    ) VALUES (
+      #{todoId},
+      #{todoTitle},
+      #{completedYn},
+      SYSTIMESTAMP,
+      SYSTIMESTAMP
+    )
+  </insert>
+
+  <update id="updateTodoTitle">
+    UPDATE TB_TODO
+    SET
+      TODO_TITLE = #{todoTitle},
+      UPD_DTM = SYSTIMESTAMP
+    WHERE TODO_ID = #{todoId}
+  </update>
+
+  <update id="updateTodoCompleted">
+    UPDATE TB_TODO
+    SET
+      COMPLETED_YN = #{completedYn},
+      UPD_DTM = SYSTIMESTAMP
+    WHERE TODO_ID = #{todoId}
+  </update>
+
+  <delete id="deleteTodoById">
+    DELETE FROM TB_TODO
+    WHERE TODO_ID = #{todoId}
+  </delete>
+
+  <delete id="deleteCompletedTodos">
+    DELETE FROM TB_TODO
+    WHERE COMPLETED_YN = 'Y'
+  </delete>
+
+</mapper>

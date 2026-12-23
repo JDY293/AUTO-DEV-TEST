@@ -11,7 +11,23 @@
     <header class="app-header">
       <h1>AUTO-DEV-TEST</h1>
       <p class="subtitle">간단하고 빠른 할 일 관리 웹 애플리케이션</p>
+      <div id="data-source-banner" class="status-banner" role="status" aria-live="polite" hidden>
+        <span id="data-source-text"></span>
+        <button type="button" id="retry-connect-btn" class="btn btn-ghost btn-sm" hidden>서버 재연결</button>
+      </div>
     </header>
+
+    <section id="migration-panel" class="migration-panel" aria-label="로컬 데이터 이전" hidden>
+      <div class="migration-info">
+        <strong id="migration-title">기존 브라우저 할 일 데이터 감지</strong>
+        <p id="migration-summary" class="migration-summary"></p>
+        <p id="migration-warning" class="migration-warning" role="alert" hidden></p>
+      </div>
+      <div class="migration-actions">
+        <button type="button" id="migrate-btn" class="btn btn-primary btn-sm">서버로 이전</button>
+        <button type="button" id="retry-migration-btn" class="btn btn-ghost btn-sm" hidden>실패 항목 재시도</button>
+      </div>
+    </section>
 
     <section class="composer" aria-label="새 할 일 등록">
       <form id="todo-form" class="todo-form" novalidate>
@@ -48,11 +64,17 @@
     </section>
 
     <section class="list-section" aria-label="할 일 목록">
+      <p id="loading-indicator" class="loading-indicator" role="status" aria-live="polite" hidden>
+        데이터를 불러오는 중입니다...
+      </p>
       <ul id="todo-list" class="todo-list"></ul>
       <p id="empty-state" class="empty-state">등록된 할 일이 없습니다. 첫 할 일을 추가해 보세요.</p>
     </section>
   </main>
 
+  <script src="./js/config.js"></script>
+  <script src="./js/todo-api.js"></script>
+  <script src="./js/todo-migration.js"></script>
   <script src="./js/todo-store.js"></script>
   <script src="./js/app.js"></script>
 </body>
